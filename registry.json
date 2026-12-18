@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "charts",
+  "homepage": "https://github.com/wrib-aidk/charts",
+  "items": [
+    {
+      "name": "candlestick-chart",
+      "type": "registry:component",
+      "title": "Candlestick Chart",
+      "description": "ECharts candlestick chart with indicator overlays (MA/RSI/etc.) and dark mode.",
+      "dependencies": [
+        "echarts",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/candlestick-chart.tsx",
+          "type": "registry:component",
+          "target": "components/ui/candlestick-chart.tsx"
+        },
+        {
+          "path": "lib/chart-theme.ts",
+          "type": "registry:lib",
+          "target": "lib/chart-theme.ts"
+        },
+        {
+          "path": "lib/indicators.ts",
+          "type": "registry:lib",
+          "target": "lib/indicators.ts"
+        }
+      ]
+    },
+    {
+      "name": "surface-3d-chart",
+      "type": "registry:component",
+      "title": "Surface 3D Chart",
+      "description": "echarts-gl 3D surface chart (date × category heatmap) with dblclick camera reset.",
+      "dependencies": [
+        "echarts",
+        "echarts-gl"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/surface-3d-chart.tsx",
+          "type": "registry:component",
+          "target": "components/ui/surface-3d-chart.tsx"
+        },
+        {
+          "path": "lib/chart-theme.ts",
+          "type": "registry:lib",
+          "target": "lib/chart-theme.ts"
+        }
+      ]
+    }
+  ]
+}
