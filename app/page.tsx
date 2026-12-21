@@ -69,11 +69,13 @@ export default function Page() {
         yLabels={TENORS}
         data={sampleCurves()}
         unit="%"
+        slice
         aria-label="Yield-curve 3D surface: date × tenor × rate"
         className="h-[560px]"
       />
       <p className="font-mono text-xs text-muted-foreground">
-        Drag: rotate · Wheel: zoom · Wheel-button drag: pan · Dblclick: reset
+        Drag: rotate · Wheel: zoom · Wheel-button drag: pan · Dblclick: reset ·
+        Click: slice there (x = date / y = tenor toggle above the line)
       </p>
     </main>
   )
