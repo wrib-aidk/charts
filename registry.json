@@ -59,6 +59,33 @@
           "target": "lib/chart-theme.ts"
         }
       ]
+    },
+    {
+      "name": "node-link-chart",
+      "type": "registry:component",
+      "title": "Node-Link Chart",
+      "description": "ECharts node-link graph (force or fixed layout) with category legend, link arrows, neighbor highlight, zoom buttons and dark mode.",
+      "dependencies": [
+        "echarts",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/node-link-chart.tsx",
+          "type": "registry:component",
+          "target": "components/ui/node-link-chart.tsx"
+        },
+        {
+          "path": "lib/chart-theme.ts",
+          "type": "registry:lib",
+          "target": "lib/chart-theme.ts"
+        }
+      ]
     }
   ]
 }

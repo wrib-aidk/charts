@@ -18,6 +18,7 @@ export function themeColors(host: HTMLElement) {
     border: read("text-border"),
     fg: read("text-foreground"),
     bg: read("text-popover"),
+    surface: read("text-background"),
   }
   probe.remove()
   return colors

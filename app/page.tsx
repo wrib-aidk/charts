@@ -1,5 +1,10 @@
 import { CandlestickChart } from "@/components/ui/candlestick-chart"
 import {
+  NodeLinkChart,
+  type LinkDatum,
+  type NodeDatum,
+} from "@/components/ui/node-link-chart"
+import {
   Surface3DChart,
   type SurfaceRow,
 } from "@/components/ui/surface-3d-chart"
@@ -27,6 +32,40 @@ function sampleCurves(count = 250): SurfaceRow[] {
       }),
     }
   })
+}
+
+const SECTORS = ["Tech", "Finance", "Energy"]
+
+// Demo correlation network: 8 names per sector, size = market cap, links denser
+// within a sector; cross-sector links are one-way spillovers, some in-sector
+// ones mutual (fixed seed)
+function sampleNetwork() {
+  let seed = 11
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const nodes: NodeDatum[] =SECTORS.flatMap((sector, category) =>
+    Array.from({ length: 8 }, (_, i) => {
+      const cap = Math.round(20 + rand() * 480)
+      return {
+        name: `${sector[0]}${i + 1}`,
+        category,
+        value: cap,
+        symbolSize: 8 + Math.sqrt(cap) * 1.2,
+      }
+    })
+  )
+  const links: LinkDatum[] = []
+  for (const [a, from] of nodes.entries())
+    for (const to of nodes.slice(a + 1)) {
+      const same = from.category === to.category
+      if (rand() < (same ? 0.35 : 0.04))
+        links.push({
+          source: from.name,
+          target: to.name,
+          value: +((same ? 0.6 : 0.4) + rand() * 0.3).toFixed(2),
+          direction: !same ? "forward" : rand() < 0.3 ? "both" : "none",
+        })
+    }
+  return { nodes, links }
 }
 
 // Demo random walk (fixed seed so SSR matches)
@@ -76,6 +115,20 @@ export default function Page() {
       <p className="font-mono text-xs text-muted-foreground">
         Drag: rotate · Wheel: zoom · Wheel-button drag: pan · Dblclick: reset ·
         Click: slice there (x = date / y = tenor toggle above the line)
+      </p>
+      <h1 className="font-medium">
+        Node-link (demo: simulated sector correlation network)
+      </h1>
+      <NodeLinkChart
+        {...sampleNetwork()}
+        categories={SECTORS}
+        aria-label="Simulated correlation network: node size = market cap, link = correlation"
+        className="h-[560px]"
+      />
+      <p className="font-mono text-xs text-muted-foreground">
+        Wheel: zoom · Drag: pan / move node · Dblclick: reset · Hover: neighbors · Legend: toggle
+        sector · Node size = market cap, link width = correlation · → spillover,
+        ↔ mutual, plain line = correlation only
       </p>
     </main>
   )
