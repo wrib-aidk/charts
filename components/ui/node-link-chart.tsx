@@ -236,7 +236,10 @@ export function NodeLinkChart({
       if (!e.target) resetView(chart)
     }
     chart.getZr().on("dblclick", reset)
-    const resize = new ResizeObserver(() => chart.resize())
+    // a hidden host (e.g. an inactive tab panel) measures 0x0; resizing the graph to that throws inside echarts
+    const resize = new ResizeObserver(() => {
+      if (host.clientWidth && host.clientHeight) chart.resize()
+    })
     resize.observe(host)
     return () => {
       chart.getZr().off("dblclick", reset)
