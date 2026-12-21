@@ -42,9 +42,12 @@
       "description": "echarts-gl 3D surface chart (date × category heatmap) with dblclick camera reset.",
       "dependencies": [
         "echarts",
-        "echarts-gl"
+        "echarts-gl",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
       ],
       "registryDependencies": [
+        "button",
         "utils"
       ],
       "files": [
@@ -52,6 +55,11 @@
           "path": "components/ui/surface-3d-chart.tsx",
           "type": "registry:component",
           "target": "components/ui/surface-3d-chart.tsx"
+        },
+        {
+          "path": "types/echarts-gl.d.ts",
+          "type": "registry:file",
+          "target": "types/echarts-gl.d.ts"
         },
         {
           "path": "lib/chart-theme.ts",
